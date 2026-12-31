@@ -45,3 +45,14 @@ PIN disimpan sebagai scrypt + salt. Hash lama dari Google Sheet (SHA-256) diteri
 ## Ujian
 - Pendaftaran: akaun baharu > borang Daftar Guru > semak jadual `teachers`.
 - Pertindihan: Guru A 09:00–10:00, Guru B 09:30–10:30 pada bilik sama mesti ditolak.
+
+## Elak projek Free dipause kerana tidak aktif
+
+Workflow GitHub Actions `.github/workflows/supabase-keepalive.yml` membuat bacaan kecil pada jadual `rooms` setiap 6 jam (UTC). Ia berjalan di luar Supabase, jadi cron masih boleh menghubungi pangkalan data ketika projek aktif; cron dalam pangkalan data sendiri tidak boleh membangunkan projek yang sudah paused.
+
+Tambah dua repository secrets di **Settings > Secrets and variables > Actions**:
+
+- `SUPABASE_URL` = `https://driutbpqenpqqqqfxptr.supabase.co`
+- `SUPABASE_SERVICE_ROLE_KEY` = service role key projek (rahsia; jangan commit ke repo)
+
+Selepas menambah secrets, jalankan sekali secara manual melalui **Actions > Supabase keep-alive > Run workflow** untuk mengesahkan sambungan. Jadual automatik berjalan empat kali sehari. Aktiviti berkala membantu mengelakkan pause tetapi Supabase tidak menjaminnya; projek pelan berbayar tidak dipause kerana tidak aktif.
