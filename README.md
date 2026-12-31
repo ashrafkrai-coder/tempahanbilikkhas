@@ -53,6 +53,6 @@ Workflow GitHub Actions `.github/workflows/supabase-keepalive.yml` membuat bacaa
 Tambah dua repository secrets di **Settings > Secrets and variables > Actions**:
 
 - `SUPABASE_URL` = `https://driutbpqenpqqqqfxptr.supabase.co`
-- `SUPABASE_SERVICE_ROLE_KEY` = service role key projek (rahsia; jangan commit ke repo)
+- `SUPABASE_SERVICE_ROLE_KEY` = secret API key projek daripada **Settings > API Keys** (rahsia; jangan commit ke repo)
 
 Selepas menambah secrets, jalankan sekali secara manual melalui **Actions > Supabase keep-alive > Run workflow** untuk mengesahkan sambungan. Jadual automatik berjalan empat kali sehari. Aktiviti berkala membantu mengelakkan pause tetapi Supabase tidak menjaminnya; projek pelan berbayar tidak dipause kerana tidak aktif.
